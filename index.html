@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Casamento — Vanessa & Douglas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+    <h1>Vanessa & Douglas</h1>
+    <div class="subtitle">Nossa Lista de Presentes & Amor</div>
+    <p class="header-text">
+        Sua presença tornará nosso dia inesquecível. Para aqueles que desejam nos presentear,
+        preparamos algumas sugestões com muito carinho.
+    </p>
+</header>
+
+<div class="container">
+
+    <div class="pix-section">
+        <h2>✨ Contribuição via PIX ✨</h2>
+        <p>Se preferir contribuir com qualquer valor:</p>
+        <p class="pix-key">
+            Chave PIX: <span id="pix-chave">seu-email-ou-celular@aqui.com</span>
+        </p>
+        <button class="pix-button" onclick="copiarPix()">
+            Copiar Chave PIX
+        </button>
+    </div>
+
+    <div class="gifts-grid" id="gifts-container"></div>
+
+</div>
+
+<footer>
+    Com amor, Vanessa & Douglas ❤️ 2026
+</footer>
+
+<div id="toast">
+    Chave PIX copiada com sucesso!
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

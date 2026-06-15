@@ -1,0 +1,242 @@
+:root {
+    --sage-green: #8A9A86;
+    --light-sage: #F4F6F4;
+    --dark-sage: #4A5548;
+    --accent-gold: #D4AF37;
+    --text-color: #333333;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--light-sage);
+    color: var(--text-color);
+    background-image: radial-gradient(rgba(138, 154, 134, .10) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Montserrat:wght@300;400;600&display=swap');
+
+header {
+    text-align: center;
+    padding: 60px 20px;
+    background: #fff;
+    border-bottom: 3px solid var(--sage-green);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, .05);
+}
+
+header::before,
+header::after {
+    content: "🌿";
+    font-size: 2rem;
+    opacity: .5;
+    margin: 10px;
+}
+
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    color: var(--dark-sage);
+    margin: 10px 0;
+}
+
+.subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.5rem;
+    color: var(--sage-green);
+}
+
+.header-text {
+    max-width: 700px;
+    margin: auto;
+    line-height: 1.7;
+    color: #666;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.pix-section {
+    background: #fff;
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .05);
+    margin-bottom: 40px;
+}
+
+.pix-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--dark-sage);
+}
+
+.pix-key {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--dark-sage);
+}
+
+.pix-button {
+    background: var(--sage-green);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.pix-button:hover {
+    background: var(--dark-sage);
+}
+
+.gifts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.gift-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .05);
+    transition: .3s;
+    border: 1px solid rgba(138, 154, 134, .15);
+}
+
+.gift-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(138, 154, 134, .25);
+}
+
+.gift-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    transition: .4s;
+}
+
+.gift-card:hover .gift-image {
+    transform: scale(1.05);
+}
+
+.gift-content {
+    padding: 20px;
+    text-align: center;
+}
+
+.gift-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--dark-sage);
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gift-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 2px solid var(--sage-green);
+    background: white;
+    color: var(--sage-green);
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.gift-btn:hover {
+    background: var(--sage-green);
+    color: white;
+}
+
+.gift-card.reserved {
+    opacity: .6;
+}
+
+.gift-card.reserved .gift-btn {
+    background: #c9c9c9;
+    border-color: #c9c9c9;
+    color: white;
+    cursor: not-allowed;
+}
+
+footer {
+    text-align: center;
+    padding: 50px 20px;
+    color: var(--dark-sage);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+}
+
+#toast {
+    visibility: hidden;
+    min-width: 250px;
+    background: var(--dark-sage);
+    color: #fff;
+    text-align: center;
+    border-radius: 30px;
+    padding: 16px;
+    position: fixed;
+    left: 50%;
+    bottom: 30px;
+    transform: translateX(-50%);
+    z-index: 999;
+}
+
+#toast.show {
+    visibility: visible;
+    animation: fadein .5s, fadeout .5s 2.5s;
+}
+
+@keyframes fadein {
+    from {
+        bottom: 0;
+        opacity: 0;
+    }
+    to {
+        bottom: 30px;
+        opacity: 1;
+    }
+}
+
+@keyframes fadeout {
+    from {
+        bottom: 30px;
+        opacity: 1;
+    }
+    to {
+        bottom: 0;
+        opacity: 0;
+    }
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2rem;
+    }
+
+    .subtitle {
+        font-size: 1.2rem;
+    }
+
+    .gifts-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 15px;
+    }
+}
